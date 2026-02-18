@@ -80,6 +80,23 @@ main.content {
   padding: 40px;
 }
 
+/* Alias para manter consistência com outras páginas */
+.dashboard-main {
+  margin-left: 240px;
+  padding: 40px;
+}
+
+/* Caixa que envolve título, player, descrição e botões */
+.video-box {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: transparent;
+}
+
 /* ===== TÍTULO ===== */
 #titulo {
   text-align: center;
@@ -124,13 +141,13 @@ main.content {
 /* ===== DESCRIÇÃO ===== */
 #descricao {
   max-width: 960px;
-  margin: 15px auto 15px;
-  padding: 24px 28px;
+  margin: 0;
+  padding: 18px 20px;
   background: linear-gradient(145deg, #1a1333, #120e22);
   border: 1px solid var(--border);
-  border-radius: 22px;
+  border-radius: 14px;
   font-size: 15px;
-  line-height: 1.7;
+  line-height: 1.6;
   color: var(--muted);
 }
 
@@ -229,28 +246,45 @@ main.content {
     padding: 20px 16px 110px !important;
   }
 
+  .dashboard-main {
+    margin-left: 0 !important;
+    padding: 20px 12px 110px !important;
+  }
+
   #titulo {
     font-size: 1.6rem;
     padding: 0 10px;
   }
 
   #player {
-    margin: 20px 0;
+    margin: 14px 0;
   }
 
   #player > div {
     max-width: 100%;
     aspect-ratio: 16 / 9;
-    border-radius: 18px;
+    border-radius: 12px;
   }
 
   #descricao {
-    padding: 20px;
+    padding: 14px;
     font-size: 14px;
   }
 
   .top-actions {
-    padding: 0 10px;
+    padding: 0 6px;
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  .video-box {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .btn-back {
+    padding: 10px 14px;
+    border-radius: 12px;
   }
 }
 

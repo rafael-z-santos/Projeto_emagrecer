@@ -106,7 +106,8 @@ async function carregarVideos() {
             return;
         }
 
-        videos.forEach(video => {
+        // Criar todos os cards em memória
+        const cards = videos.map(video => {
             const card = document.createElement("div");
             card.className = "card";
             if (video.assistido) card.classList.add("assistido");
@@ -127,12 +128,28 @@ async function carregarVideos() {
                     </div>
                 </div>
             `;
-            feed.appendChild(card);
+
+            return card;
         });
+
+        // Se mobile, agrupar por 3 em linhas roláveis; caso contrário, grid normal
+        if (window.innerWidth <= 768) {
+            feed.innerHTML = "";
+            for (let i = 0; i < cards.length; i += 3) {
+                const row = document.createElement('div');
+                row.className = 'feed-row';
+                for (let j = i; j < i + 3 && j < cards.length; j++) {
+                    row.appendChild(cards[j]);
+                }
+                feed.appendChild(row);
+            }
+        } else {
+            cards.forEach(c => feed.appendChild(c));
+        }
 
         // Reatribui eventos de exclusão após renderizar
         if (usuarioEAdmin) {
-            document.querySelectorAll(".btn-excluir").forEach(btn => {
+            feed.querySelectorAll(".btn-excluir").forEach(btn => {
                 btn.onclick = () => excluirVideo(btn.dataset.id);
             });
         }
