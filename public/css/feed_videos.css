@@ -257,6 +257,7 @@ body {
     position: fixed;
     bottom: 0;
     left: 0;
+    right: 0;
     z-index: 1000;
   }
 
@@ -264,11 +265,6 @@ body {
   .sidebar {
     width: 100%;
     height: 72px;
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    top: auto;
-
     display: flex;
     align-items: center;
     justify-content: flex-start;
@@ -280,6 +276,12 @@ body {
     padding: 0 10px;
     border-right: none;
     border-top: 1px solid var(--border);
+    background: rgba(10, 9, 16, 0.95);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
   }
   
   /* Ocultar scrollbar no navegador enquanto mantém funcionalidade */
@@ -323,6 +325,7 @@ body {
   /* conteúdo não fica escondido atrás do bottom */
   .dashboard-main {
     padding: 20px 16px 110px;
+    width: 100%;
   }
 
   /* filtros empilhados */
@@ -341,10 +344,39 @@ body {
     width: 100%;
   }
 
-  /* feed mobile */
+  /* feed mobile com scroll horizontal */
   .feed {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: row;
     gap: 18px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 10px;
+    scroll-behavior: smooth;
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+  }
+
+  .feed::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  .feed::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .feed::-webkit-scrollbar-thumb {
+    background: rgba(142, 45, 226, 0.4);
+    border-radius: 10px;
+  }
+
+  .feed::-webkit-scrollbar-thumb:hover {
+    background: rgba(142, 45, 226, 0.6);
+  }
+
+  .card {
+    flex: 0 0 280px;
+    min-width: 280px;
   }
 
   .card img {
